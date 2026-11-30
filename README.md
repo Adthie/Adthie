@@ -40,7 +40,7 @@ As the founder of **A IT RESOURCES**, I am passionate about transforming busines
 
 ---
 
-## 🛠️ Technical Arsenal
+## 🛠️ Technical Skills
 
 ### Core Technologies
 
