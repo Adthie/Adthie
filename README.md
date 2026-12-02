@@ -54,11 +54,30 @@ As the founder of **A IT RESOURCES**, I am passionate about transforming busines
 <img src="https://skillicons.dev/icons?i=java,ts,angular&theme=dark"/>
 </p>
 
-### Development Tools
+### IDEs & Development Tools
 
 <p>
-<img src="https://skillicons.dev/icons?i=git,github,vscode&theme=dark"/>
+<img src="https://skillicons.dev/icons?i=vscode,idea,git,github&theme=dark"/>
 </p>
+
+### Local Development & API Testing
+
+![XAMPP](https://img.shields.io/badge/XAMPP-FB7A24?style=for-the-badge&logo=xampp&logoColor=white)
+![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
+
+### Mobile Application Development
+
+![Monaca](https://img.shields.io/badge/Monaca-2581C4?style=for-the-badge&logoColor=white)
+
+### UI/UX Design & Prototyping
+
+<p>
+<img src="https://skillicons.dev/icons?i=figma&theme=dark"/>
+</p>
+
+### Data & Statistical Analysis
+
+![IBM SPSS Statistics](https://img.shields.io/badge/IBM%20SPSS%20Statistics-052FAD?style=for-the-badge&logo=ibm&logoColor=white)
 
 ### Hosting & Deployment
 
