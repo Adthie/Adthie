@@ -44,38 +44,54 @@ As the founder of **A IT RESOURCES**, I am passionate about transforming busines
 
 ### Core Technologies
 
+<p>
 <img src="https://skillicons.dev/icons?i=html,css,js,php,mysql&theme=dark"/>
+</p>
 
 ### Additional Technologies & Learning
 
+<p>
 <img src="https://skillicons.dev/icons?i=java,ts,angular&theme=dark"/>
+</p>
 
 ### IDEs & Development Tools
 
+<p>
 <img src="https://skillicons.dev/icons?i=vscode,idea,git,github&theme=dark"/>
+</p>
 
 ### Local Development & API Testing
 
-<img src="./assets/icons/xampp.svg" width="48" height="48" alt="XAMPP"/>
-<img src="https://skillicons.dev/icons?i=postman&theme=dark" height="48" alt="Postman"/>
+<p>
+<img src="https://raw.githubusercontent.com/Adthie/Adthie/main/assets/icons/xampp.svg" width="48" height="48" alt="XAMPP"/>
+<img src="https://skillicons.dev/icons?i=postman&theme=dark" width="48" height="48" alt="Postman"/>
+</p>
 
 ### Mobile Application Development
 
-<img src="./assets/icons/monaca.svg" width="48" height="48" alt="Monaca"/>
+<p>
+<img src="https://raw.githubusercontent.com/Adthie/Adthie/main/assets/icons/monaca.svg" width="48" height="48" alt="Monaca"/>
+</p>
 
 ### UI/UX Design & Prototyping
 
+<p>
 <img src="https://skillicons.dev/icons?i=figma&theme=dark"/>
+</p>
 
 ### Data & Statistical Analysis
 
-<img src="./assets/icons/spss.svg" width="48" height="48" alt="IBM SPSS Statistics"/>
+<p>
+<img src="https://raw.githubusercontent.com/Adthie/Adthie/main/assets/icons/spss.svg" width="48" height="48" alt="IBM SPSS Statistics"/>
+</p>
 
 ### Hosting & Deployment
 
-<img src="./assets/icons/cpanel.svg" width="48" height="48" alt="cPanel"/>
-<img src="./assets/icons/apache.svg" width="48" height="48" alt="Apache"/>
-<img src="https://skillicons.dev/icons?i=mysql&theme=dark" height="48" alt="MySQL"/>
+<p>
+<img src="https://raw.githubusercontent.com/Adthie/Adthie/main/assets/icons/cpanel.svg" width="48" height="48" alt="cPanel"/>
+<img src="https://raw.githubusercontent.com/Adthie/Adthie/main/assets/icons/apache.svg" width="48" height="48" alt="Apache"/>
+<img src="https://skillicons.dev/icons?i=mysql&theme=dark" width="48" height="48" alt="MySQL"/>
+</p>
 
 ---
 
