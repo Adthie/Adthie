@@ -44,46 +44,38 @@ As the founder of **A IT RESOURCES**, I am passionate about transforming busines
 
 ### Core Technologies
 
-<p>
 <img src="https://skillicons.dev/icons?i=html,css,js,php,mysql&theme=dark"/>
-</p>
 
 ### Additional Technologies & Learning
 
-<p>
 <img src="https://skillicons.dev/icons?i=java,ts,angular&theme=dark"/>
-</p>
 
 ### IDEs & Development Tools
 
-<p>
 <img src="https://skillicons.dev/icons?i=vscode,idea,git,github&theme=dark"/>
-</p>
 
 ### Local Development & API Testing
 
-![XAMPP](https://img.shields.io/badge/XAMPP-FB7A24?style=for-the-badge&logo=xampp&logoColor=white)
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
+<img src="./assets/icons/xampp.svg" width="48" height="48" alt="XAMPP"/>
+<img src="https://skillicons.dev/icons?i=postman&theme=dark" height="48" alt="Postman"/>
 
 ### Mobile Application Development
 
-![Monaca](https://img.shields.io/badge/Monaca-2581C4?style=for-the-badge&logoColor=white)
+<img src="./assets/icons/monaca.svg" width="48" height="48" alt="Monaca"/>
 
 ### UI/UX Design & Prototyping
 
-<p>
 <img src="https://skillicons.dev/icons?i=figma&theme=dark"/>
-</p>
 
 ### Data & Statistical Analysis
 
-![IBM SPSS Statistics](https://img.shields.io/badge/IBM%20SPSS%20Statistics-052FAD?style=for-the-badge&logo=ibm&logoColor=white)
+<img src="./assets/icons/spss.svg" width="48" height="48" alt="IBM SPSS Statistics"/>
 
 ### Hosting & Deployment
 
-![cPanel](https://img.shields.io/badge/cPanel-FF6C2C?style=for-the-badge&logo=cpanel&logoColor=white)
-![Apache](https://img.shields.io/badge/Apache-D22128?style=for-the-badge&logo=apache&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+<img src="./assets/icons/cpanel.svg" width="48" height="48" alt="cPanel"/>
+<img src="./assets/icons/apache.svg" width="48" height="48" alt="Apache"/>
+<img src="https://skillicons.dev/icons?i=mysql&theme=dark" height="48" alt="MySQL"/>
 
 ---
 
