@@ -185,13 +185,17 @@ A technology initiative focused on providing professional and affordable website
 
 <div align="center">
 
-<img width="48%" src="https://github-readme-stats-fast.vercel.app/api?username=Adthie&show_icons=true&theme=tokyonight&hide_border=true" alt="GitHub Statistics"/>
+<img width="48%" src="./assets/analytics/github-stats.svg" alt="GitHub Statistics"/>
 
-<img width="40%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Adthie&layout=compact&theme=tokyonight&hide_border=true" alt="Most Used Languages"/>
+<img width="43%" src="./assets/analytics/top-languages.svg" alt="Most Used Languages"/>
 
 <br/><br/>
 
-<img width="75%" src="https://streak-stats.demolab.com?user=Adthie&theme=tokyonight&hide_border=true" alt="Contribution Streak"/>
+<img width="75%" src="./assets/analytics/streak-stats.svg" alt="Contribution Streak"/>
+
+<br/>
+
+<sub>Automatically updated every 6 hours via GitHub Actions.</sub>
 
 </div>
 
