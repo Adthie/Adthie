@@ -44,54 +44,44 @@ As the founder of **A IT RESOURCES**, I am passionate about transforming busines
 
 ### Core Technologies
 
-<p>
 <img src="https://skillicons.dev/icons?i=html,css,js,php,mysql&theme=dark"/>
-</p>
 
 ### Additional Technologies & Learning
 
-<p>
 <img src="https://skillicons.dev/icons?i=java,ts,angular&theme=dark"/>
-</p>
 
 ### IDEs & Development Tools
 
-<p>
 <img src="https://skillicons.dev/icons?i=vscode,idea,git,github&theme=dark"/>
-</p>
 
 ### Local Development & API Testing
 
 <p>
-<img src="https://github.com/Adthie/Adthie/blob/main/assets/icons/xampp.svg?raw=true" width="48" height="48" alt="XAMPP"/>
-<img src="https://skillicons.dev/icons?i=postman&theme=dark" width="48" height="48" alt="Postman"/>
+<img src="./assets/icons/xampp.png" width="48" height="48" alt="XAMPP"/>
+<img src="https://skillicons.dev/icons?i=postman&theme=dark" height="48" alt="Postman"/>
 </p>
 
 ### Mobile Application Development
 
-<p>
-<img src="https://github.com/Adthie/Adthie/blob/main/assets/icons/monaca.svg?raw=true" width="48" height="48" alt="Monaca"/>
-</p>
+<img src="./assets/icons/monaca.png" width="48" height="48" alt="Monaca"/>
 
 ### UI/UX Design & Prototyping
 
-<p>
 <img src="https://skillicons.dev/icons?i=figma&theme=dark"/>
-</p>
 
 ### Data & Statistical Analysis
 
-<p>
-<img src="https://github.com/Adthie/Adthie/blob/main/assets/icons/spss.svg?raw=true" width="48" height="48" alt="IBM SPSS Statistics"/>
-</p>
+<img src="./assets/icons/spss.png" width="48" height="48" alt="IBM SPSS Statistics"/>
 
 ### Hosting & Deployment
 
 <p>
-<img src="https://github.com/Adthie/Adthie/blob/main/assets/icons/cpanel.svg?raw=true" width="48" height="48" alt="cPanel"/>
-<img src="https://github.com/Adthie/Adthie/blob/main/assets/icons/apache.svg?raw=true" width="48" height="48" alt="Apache"/>
-<img src="https://skillicons.dev/icons?i=mysql&theme=dark" width="48" height="48" alt="MySQL"/>
+<img src="./assets/icons/cpanel.png" width="48" height="48" alt="cPanel"/>
+<img src="./assets/icons/apache.png" width="48" height="48" alt="Apache"/>
+<img src="https://skillicons.dev/icons?i=mysql&theme=dark" height="48" alt="MySQL"/>
 </p>
+
+---
 
 ## 🚀 Featured Projects
 
