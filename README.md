@@ -63,14 +63,14 @@ As the founder of **A IT RESOURCES**, I am passionate about transforming busines
 ### Local Development & API Testing
 
 <p>
-<img src="https://raw.githubusercontent.com/Adthie/Adthie/main/assets/icons/xampp.svg" width="48" height="48" alt="XAMPP"/>
+<img src="https://github.com/Adthie/Adthie/blob/main/assets/icons/xampp.svg?raw=true" width="48" height="48" alt="XAMPP"/>
 <img src="https://skillicons.dev/icons?i=postman&theme=dark" width="48" height="48" alt="Postman"/>
 </p>
 
 ### Mobile Application Development
 
 <p>
-<img src="https://raw.githubusercontent.com/Adthie/Adthie/main/assets/icons/monaca.svg" width="48" height="48" alt="Monaca"/>
+<img src="https://github.com/Adthie/Adthie/blob/main/assets/icons/monaca.svg?raw=true" width="48" height="48" alt="Monaca"/>
 </p>
 
 ### UI/UX Design & Prototyping
@@ -82,18 +82,16 @@ As the founder of **A IT RESOURCES**, I am passionate about transforming busines
 ### Data & Statistical Analysis
 
 <p>
-<img src="https://raw.githubusercontent.com/Adthie/Adthie/main/assets/icons/spss.svg" width="48" height="48" alt="IBM SPSS Statistics"/>
+<img src="https://github.com/Adthie/Adthie/blob/main/assets/icons/spss.svg?raw=true" width="48" height="48" alt="IBM SPSS Statistics"/>
 </p>
 
 ### Hosting & Deployment
 
 <p>
-<img src="https://raw.githubusercontent.com/Adthie/Adthie/main/assets/icons/cpanel.svg" width="48" height="48" alt="cPanel"/>
-<img src="https://raw.githubusercontent.com/Adthie/Adthie/main/assets/icons/apache.svg" width="48" height="48" alt="Apache"/>
+<img src="https://github.com/Adthie/Adthie/blob/main/assets/icons/cpanel.svg?raw=true" width="48" height="48" alt="cPanel"/>
+<img src="https://github.com/Adthie/Adthie/blob/main/assets/icons/apache.svg?raw=true" width="48" height="48" alt="Apache"/>
 <img src="https://skillicons.dev/icons?i=mysql&theme=dark" width="48" height="48" alt="MySQL"/>
 </p>
-
----
 
 ## 🚀 Featured Projects
 
