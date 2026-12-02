@@ -1,0 +1,319 @@
+name: Update GitHub Analytics
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-analytics
+  cancel-in-progress: false
+
+jobs:
+  generate-analytics:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Generate analytics cards
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USERNAME: Adthie
+        run: |
+          python3 <<'PY'
+          import os
+          import json
+          import urllib.request
+          from pathlib import Path
+          from datetime import datetime, timedelta, timezone
+          from collections import Counter
+          from html import escape
+
+          username = os.environ["GH_USERNAME"]
+          token = os.environ["GH_TOKEN"]
+
+          def graphql(query, variables):
+              request = urllib.request.Request(
+                  "https://api.github.com/graphql",
+                  data=json.dumps({
+                      "query": query,
+                      "variables": variables
+                  }).encode(),
+                  headers={
+                      "Authorization": f"Bearer {token}",
+                      "Content-Type": "application/json",
+                      "User-Agent": "GitHub-Profile-Analytics"
+                  }
+              )
+              with urllib.request.urlopen(request) as response:
+                  result = json.load(response)
+              if result.get("errors"):
+                  raise RuntimeError(result["errors"])
+              return result["data"]
+
+          query = """
+          query($login: String!, $cursor: String) {
+            user(login: $login) {
+              name
+              contributionsCollection {
+                totalCommitContributions
+                totalPullRequestContributions
+                totalIssueContributions
+                contributionCalendar {
+                  totalContributions
+                  weeks {
+                    contributionDays {
+                      date
+                      contributionCount
+                    }
+                  }
+                }
+              }
+              repositories(
+                first: 100,
+                after: $cursor,
+                ownerAffiliations: OWNER,
+                privacy: PUBLIC,
+                isFork: false
+              ) {
+                pageInfo {
+                  hasNextPage
+                  endCursor
+                }
+                nodes {
+                  stargazerCount
+                  languages(first: 100) {
+                    edges {
+                      size
+                      node {
+                        name
+                        color
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+          """
+
+          languages = Counter()
+          colors = {}
+          stars = 0
+          cursor = None
+
+          while True:
+              user = graphql(query, {
+                  "login": username,
+                  "cursor": cursor
+              })["user"]
+
+              repositories = user["repositories"]
+
+              for repo in repositories["nodes"]:
+                  stars += repo["stargazerCount"]
+                  for lang in repo["languages"]["edges"]:
+                      name = lang["node"]["name"]
+                      languages[name] += lang["size"]
+                      colors[name] = (
+                          lang["node"]["color"] or "#7aa2f7"
+                      )
+
+              if not repositories["pageInfo"]["hasNextPage"]:
+                  break
+
+              cursor = repositories["pageInfo"]["endCursor"]
+
+          contributions = user["contributionsCollection"]
+          calendar = contributions["contributionCalendar"]
+
+          days = {
+              day["date"]: day["contributionCount"]
+              for week in calendar["weeks"]
+              for day in week["contributionDays"]
+          }
+
+          longest = 0
+          running = 0
+          previous = None
+
+          for date, count in sorted(days.items()):
+              current_date = datetime.strptime(date, "%Y-%m-%d").date()
+
+              if count > 0:
+                  if previous and current_date == previous + timedelta(days=1):
+                      running += 1
+                  else:
+                      running = 1
+                  longest = max(longest, running)
+              else:
+                  running = 0
+
+              previous = current_date
+
+          today = datetime.now(timezone.utc).date()
+          check = today
+
+          if days.get(check.isoformat(), 0) == 0:
+              check -= timedelta(days=1)
+
+          current = 0
+
+          while days.get(check.isoformat(), 0) > 0:
+              current += 1
+              check -= timedelta(days=1)
+
+          output = Path("assets/analytics")
+          output.mkdir(parents=True, exist_ok=True)
+
+          def text(x, y, value, size=14, color="#38bdae",
+                   weight="normal", anchor="start"):
+              return (
+                  f'<text x="{x}" y="{y}" '
+                  f'font-size="{size}" fill="{color}" '
+                  f'font-weight="{weight}" '
+                  f'text-anchor="{anchor}">'
+                  f'{escape(str(value))}</text>'
+              )
+
+          def save(filename, width, height, body):
+              svg = (
+                  f'<svg xmlns="http://www.w3.org/2000/svg" '
+                  f'width="{width}" height="{height}" '
+                  f'viewBox="0 0 {width} {height}">'
+                  f'<rect width="100%" height="100%" '
+                  f'rx="8" fill="#1a1b27"/>'
+                  f'<g font-family="Segoe UI, Arial, sans-serif">'
+                  f'{body}</g></svg>'
+              )
+              (output / filename).write_text(svg, encoding="utf-8")
+
+          # GitHub statistics
+          name = user["name"] or username
+
+          body = text(
+              24, 32, f"{name}'s GitHub Stats",
+              19, "#70a5fd", "bold"
+          )
+
+          metrics = [
+              ("Total Stars Earned", stars),
+              ("Commits (Last Year)",
+               contributions["totalCommitContributions"]),
+              ("Pull Requests (Last Year)",
+               contributions["totalPullRequestContributions"]),
+              ("Issues (Last Year)",
+               contributions["totalIssueContributions"]),
+              ("Total Contributions",
+               calendar["totalContributions"])
+          ]
+
+          for index, (label, value) in enumerate(metrics):
+              y = 65 + index * 27
+              body += text(24, y, label, 14)
+              body += text(
+                  426, y, value, 15,
+                  "#70a5fd", "bold", "end"
+              )
+
+          save("github-stats.svg", 450, 195, body)
+
+          # Most used languages
+          body = text(
+              24, 32, "Most Used Languages",
+              19, "#70a5fd", "bold"
+          )
+
+          total = sum(languages.values())
+          top = languages.most_common(5)
+          remaining = total - sum(size for _, size in top)
+
+          if remaining > 0:
+              top.append(("Other", remaining))
+              colors["Other"] = "#565f89"
+
+          x = 24
+
+          if total:
+              for name, size in top:
+                  width = 352 * size / total
+                  body += (
+                      f'<rect x="{x}" y="49" '
+                      f'width="{width}" height="9" '
+                      f'fill="{colors[name]}"/>'
+                  )
+                  x += width
+
+              for index, (name, size) in enumerate(top):
+                  y = 86 + (index // 2) * 29
+                  x = 24 + (index % 2) * 185
+                  body += (
+                      f'<circle cx="{x + 5}" cy="{y - 4}" '
+                      f'r="5" fill="{colors[name]}"/>'
+                  )
+                  body += text(
+                      x + 16, y,
+                      f"{name} {size / total * 100:.1f}%",
+                      12
+                  )
+          else:
+              body += text(24, 90, "No language data available")
+
+          save("top-languages.svg", 400, 195, body)
+
+          # Contribution streak
+          body = text(
+              350, 30, "Contribution Activity - Last Year",
+              17, "#70a5fd", "bold", "middle"
+          )
+
+          body += (
+              '<line x1="233" y1="55" x2="233" y2="155" '
+              'stroke="#565f89"/>'
+              '<line x1="467" y1="55" x2="467" y2="155" '
+              'stroke="#565f89"/>'
+          )
+
+          items = [
+              (116, calendar["totalContributions"],
+               "Total Contributions"),
+              (350, current, "Current Streak"),
+              (584, longest, "Longest Streak")
+          ]
+
+          for x, value, label in items:
+              body += text(
+                  x, 100, value, 36,
+                  "#70a5fd", "bold", "middle"
+              )
+              body += text(
+                  x, 135, label, 16,
+                  "#38bdae", "bold", "middle"
+              )
+
+          save("streak-stats.svg", 700, 180, body)
+
+          print("All analytics cards generated successfully.")
+          PY
+
+      - name: Commit analytics cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add assets/analytics/
+
+          if git diff --cached --quiet; then
+            echo "No analytics changes."
+          else
+            git commit -m "Update GitHub analytics"
+            git pull --rebase origin main
+            git push origin main
+          fi
