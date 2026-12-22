@@ -24,7 +24,7 @@ jobs:
 
       - name: Generate analytics cards
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN }}
           GH_USERNAME: Adthie
         run: |
           python3 <<'PY'
